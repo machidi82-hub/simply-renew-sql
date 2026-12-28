@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+*.sql.gz
+*.env
+config.local.*
+secrets.*
+*.mwb.bak
+*.autosave
