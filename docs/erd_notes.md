@@ -10,22 +10,22 @@
 ```mermaid
 erDiagram
     CLIENT {
-        INT Client_id PK "AUTO_INCREMENT, NOT NULL"
-        VARCHAR Surname "NOT NULL"
-        VARCHAR Initials "NOT NULL"
+        INT Client_id PK "AUTO_INCREMENT"
+        VARCHAR Surname "NOT_NULL"
+        VARCHAR Initials "NOT_NULL"
         VARCHAR Phone_number
     }
 
     EMPLOYEE {
-        INT Employee_id PK "AUTO_INCREMENT, NOT NULL"
-        VARCHAR Name "NOT NULL"
-        VARCHAR Surname "NOT NULL"
-        VARCHAR Position "NOT NULL"
+        INT Employee_id PK "AUTO_INCREMENT"
+        VARCHAR Name "NOT_NULL"
+        VARCHAR Surname "NOT_NULL"
+        VARCHAR Position "NOT_NULL"
     }
 
     VEHICLE {
-        INT Vehicle_id PK "NOT NULL"
-        INT Client_id FK "NOT NULL"
+        INT Vehicle_id PK
+        INT Client_id FK "NOT_NULL"
         VARCHAR Registration_number
         VARCHAR License_number
         VARCHAR Make
@@ -33,14 +33,14 @@ erDiagram
     }
 
     TRANSACTION {
-        INT Transaction_id PK "NOT NULL"
-        INT Vehicle_id FK "NOT NULL"
-        INT Employee_id FK "NOT NULL"
-        DATE Transaction_date "NOT NULL"
-        DECIMAL Amount "CHECK >= 0"
-        VARCHAR Status "Pending, Batched, Incomplete, Completed"
+        INT Transaction_id PK
+        INT Vehicle_id FK "NOT_NULL"
+        INT Employee_id FK "NOT_NULL"
+        DATE Transaction_date "NOT_NULL"
+        DECIMAL Amount "NON_NEGATIVE"
+        VARCHAR Status "ENUM_VALUES"
     }
 
-    CLIENT ||--o{ VEHICLE : "owns"
-    VEHICLE ||--o{ TRANSACTION : "has"
-    EMPLOYEE ||--o{ TRANSACTION : "processes"
+    CLIENT ||--o{ VEHICLE : owns
+    VEHICLE ||--o{ TRANSACTION : has
+    EMPLOYEE ||--o{ TRANSACTION : processes
