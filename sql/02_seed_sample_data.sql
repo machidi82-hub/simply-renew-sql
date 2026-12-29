@@ -1,16 +1,23 @@
-USE simply_renew;
+USE school_db;
 
-INSERT INTO customers (full_name, phone_number, email) VALUES
-    ('Sample Client One', '0000000000', 'client1@example.test'),
-    ('Sample Client Two', '0000000001', 'client2@example.test');
+INSERT INTO CLIENT (Surname, Initials, Phone_number) VALUES
+    ('SampleA', 'M', '0000000000'),
+    ('SampleB', 'Z', '0000000001'),
+    ('SampleC', 'TB', '0000000002');
 
-INSERT INTO vehicles (customer_id, registration_ref, make, model, model_year, licence_expiry_date) VALUES
-    (1, 'TEST001GP', 'Toyota', 'Corolla', 2020, '2027-03-31'),
-    (2, 'TEST002L', 'Hyundai', 'i20', 2022, '2027-05-15');
+INSERT INTO EMPLOYEE (Name, Surname, Position) VALUES
+    ('StaffOne', 'SampleA', 'Manager'),
+    ('StaffTwo', 'SampleB', 'Assistant'),
+    ('StaffThree', 'SampleC', 'Assistant');
 
-INSERT INTO renewal_orders (vehicle_id, order_status, service_fee, licence_amount) VALUES
-    (1, 'paid', 150.00, 684.00),
-    (2, 'pending', 150.00, 720.00);
+INSERT INTO VEHICLE (Vehicle_id, Client_id, Registration_number, License_number, Make, Model) VALUES
+    (501, 1, 'VIN-TEST-001', 'TST 001 L', 'Toyota', 'Hilux'),
+    (502, 1, 'VIN-TEST-002', 'TST 002 GP', 'Volkswagen', 'Polo'),
+    (503, 2, 'VIN-TEST-003', 'TST 003 GP', 'Ford', 'Ranger'),
+    (504, 3, 'VIN-TEST-004', 'TST 004 L', 'BMW', '3 Series');
 
-INSERT INTO payments (order_id, amount_paid, payment_method) VALUES
-    (1, 834.00, 'EFT');
+INSERT INTO TRANSACTION (Transaction_id, Vehicle_id, Employee_id, Transaction_date, Amount, Status) VALUES
+    (1001, 501, 1, '2026-06-13', 450.00, 'Pending'),
+    (1002, 502, 1, '2026-06-13', 380.00, 'Batched'),
+    (1003, 503, 2, '2026-06-13', 600.00, 'Batched'),
+    (1004, 504, 3, '2026-06-13', 520.00, 'Pending');
